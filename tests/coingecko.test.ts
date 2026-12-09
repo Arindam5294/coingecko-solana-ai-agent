@@ -1,24 +1,45 @@
 import { CoinGeckoClient } from "../src/tools/coingecko";
+import axios from "axios";
+
+jest.mock("axios");
+const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 describe("CoinGeckoClient", () => {
-  const client = new CoinGeckoClient();
+  it("should map market data response correctly", async () => {
+    mockedAxios.create.mockReturnValue({
+      get: jest.fn().mockResolvedValue({
+        data: [
+          {
+            id: "bonk",
+            symbol: "bonk",
+            name: "Bonk",
+            current_price: 0.00001,
+            price_change_percentage_24h: 5.5,
+            market_cap: 1000000,
+            total_volume: 200000,
+            high_24h: 0.000012,
+            low_24h: 0.000009,
+          },
+        ],
+      }),
+    } as any);
 
-  it("should fetch Solana market data", async () => {
+    const client = new CoinGeckoClient();
     const data = await client.getSolanaMarketData(5);
+
     expect(Array.isArray(data)).toBe(true);
-    if (data.length > 0) {
-      expect(data[0]).toHaveProperty("symbol");
-      expect(data[0]).toHaveProperty("price");
-      expect(data[0]).toHaveProperty("momentumScore");
-    }
-  }, 15000);
+    expect(data.length).toBe(1);
+    expect(data[0].symbol).toBe("BONK");
+    expect(data[0].momentumScore).toBeGreaterThan(0);
+  });
 
   it("should return empty array on API failure", async () => {
-    // Force invalid base URL to trigger error
-    const badClient = new (CoinGeckoClient as any)();
-    // @ts-ignore - override for test
-    badClient.client.defaults.baseURL = "https://invalid.coingecko.example";
-    const data = await badClient.getSolanaMarketData(5);
+    mockedAxios.create.mockReturnValue({
+      get: jest.fn().mockRejectedValue(new Error("network error")),
+    } as any);
+
+    const client = new CoinGeckoClient();
+    const data = await client.getSolanaMarketData(5);
     expect(data).toEqual([]);
-  }, 15000);
+  });
 });

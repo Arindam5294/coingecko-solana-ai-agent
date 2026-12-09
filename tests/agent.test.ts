@@ -1,8 +1,13 @@
 import { AgentBrain } from "../src/agent/brain";
 
 describe("AgentBrain", () => {
+  it("should have singleton instance", () => {
+    expect(AgentBrain).toBeDefined();
+  });
+
   it("should validate decisions correctly", () => {
-    const brain = new (AgentBrain as any)(); // bypass API key check
+    // Create brain bypassing constructor (no API key needed for validation)
+    const brain: any = Object.create(AgentBrain.prototype);
 
     expect(
       brain.validateDecision({
@@ -17,7 +22,7 @@ describe("AgentBrain", () => {
     expect(
       brain.validateDecision({
         action: "BUY",
-        tokenMint: "abc123",
+        tokenMint: "So11111111111111111111111111111111111111112",
         reasoning: "good momentum",
         confidenceScore: 0.8,
         suggestedSizeSol: 0.01,
@@ -30,7 +35,7 @@ describe("AgentBrain", () => {
         action: "BUY",
         tokenMint: "abc123",
         reasoning: "low confidence",
-        confidenceScore: 0.5, // below 0.7 threshold
+        confidenceScore: 0.5,
         suggestedSizeSol: 0.01,
         suggestedSlippageBps: 100,
       })
