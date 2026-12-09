@@ -104,8 +104,8 @@ src/
 
 - **Track**: Long Tail: AI Agents with CoinGecko Data
 - **Prize Pool**: $27,310 (1st: $3,000 + 1yr CoinGecko Lite API)
-- **Deadline**: December 15, 2024
-- **Demo**: [Live Demo Link TBD]
+- **Deadline**: December 15, 2026
+- **Submission Pack**: See [SUBMISSION.md](SUBMISSION.md) for description, demo script, and checklist.
 
 ## License
 
