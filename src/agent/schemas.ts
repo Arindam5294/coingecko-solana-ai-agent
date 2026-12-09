@@ -8,6 +8,7 @@ export interface AgentDecision {
   confidenceScore: number;
   suggestedSizeSol: number;
   suggestedSlippageBps: number;
+  [key: string]: unknown; // index signature for logging
 }
 
 export interface AgentAnalysisInput {

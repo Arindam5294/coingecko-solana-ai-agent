@@ -38,7 +38,7 @@ export class AgentBrain {
         throw new Error("Invalid decision action returned by AI");
       }
 
-      logger.info("AI decision made", decision as Record<string, unknown>);
+      logger.info("AI decision made", decision);
       return decision;
     } catch (error) {
       logger.error("AI analysis failed", {
@@ -59,7 +59,7 @@ export class AgentBrain {
     if (decision.confidenceScore < config.agent.minConfidenceScore) return false;
     if (!decision.tokenMint) return false;
     if (decision.suggestedSizeSol > config.agent.maxPositionSizeSol) {
-      logger.warn("Position size exceeds max allowed", decision as Record<string, unknown>);
+      logger.warn("Position size exceeds max allowed", decision);
       return false;
     }
     return true;

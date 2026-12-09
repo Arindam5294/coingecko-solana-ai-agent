@@ -21,7 +21,7 @@ async function runAgentCycle() {
     portfolio: { balance: await wallet.getBalance() },
   });
 
-  logger.info("AI decision:", decision as Record<string, unknown>);
+  logger.info("AI decision:", decision);
 
   if (brain.validateDecision(decision) && decision.tokenMint) {
     logger.info(`Executing ${decision.action} for ${decision.tokenSymbol}`);
