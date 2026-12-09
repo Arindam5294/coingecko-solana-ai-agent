@@ -9,24 +9,20 @@ import { sleep } from "./utils/timing";
 async function runAgentCycle() {
   logger.info("=== Starting agent cycle ===");
 
-  // 1. Fetch market data
   const marketData = await coingecko.getSolanaMarketData();
   logger.info(`Fetched ${marketData.length} Solana tokens from CoinGecko`);
 
-  // 2. Fetch onchain pool data
   const pools = await geckoterminal.getSolanaPools();
   logger.info(`Fetched ${pools.length} onchain pools from GeckoTerminal`);
 
-  // 3. AI analysis
   const decision = await brain.analyze({
     marketData,
     onchainPools: pools,
     portfolio: { balance: await wallet.getBalance() },
   });
 
-  logger.info("AI decision:", decision);
+  logger.info("AI decision:", decision as Record<string, unknown>);
 
-  // 4. Validate and execute
   if (brain.validateDecision(decision) && decision.tokenMint) {
     logger.info(`Executing ${decision.action} for ${decision.tokenSymbol}`);
 
@@ -58,10 +54,8 @@ async function main() {
   logger.info(`Wallet address: ${wallet.publicKey.toString()}`);
   logger.info(`SOL balance: ${await wallet.getBalance()}`);
 
-  // First run immediately
   await runAgentCycle();
 
-  // Then loop
   while (true) {
     logger.info(`Next scan in ${config.agent.scanIntervalMs / 1000}s`);
     await sleep(config.agent.scanIntervalMs);

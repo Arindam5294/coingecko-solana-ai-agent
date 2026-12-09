@@ -14,9 +14,6 @@ export class AgentBrain {
     this.openai = new OpenAI({ apiKey: config.openai.apiKey });
   }
 
-  /**
-   * Analyze market and onchain data to make a trading decision
-   */
   async analyze(input: AgentAnalysisInput): Promise<AgentDecision> {
     const prompt = buildAnalysisPrompt({
       marketData: input.marketData,
@@ -37,18 +34,16 @@ export class AgentBrain {
       const content = completion.choices[0]?.message?.content || "{}";
       const decision = JSON.parse(content) as AgentDecision;
 
-      // Validate decision shape
       if (!decision.action || !["BUY", "SKIP"].includes(decision.action)) {
         throw new Error("Invalid decision action returned by AI");
       }
 
-      logger.info("AI decision made", decision);
+      logger.info("AI decision made", decision as Record<string, unknown>);
       return decision;
     } catch (error) {
       logger.error("AI analysis failed", {
         error: error instanceof Error ? error.message : String(error),
       });
-      // Safe fallback
       return {
         action: "SKIP",
         reasoning: "Analysis failed - defaulting to skip",
@@ -59,15 +54,12 @@ export class AgentBrain {
     }
   }
 
-  /**
-   * Validate that a decision passes risk gates
-   */
   validateDecision(decision: AgentDecision): boolean {
     if (decision.action === "SKIP") return false;
     if (decision.confidenceScore < config.agent.minConfidenceScore) return false;
     if (!decision.tokenMint) return false;
     if (decision.suggestedSizeSol > config.agent.maxPositionSizeSol) {
-      logger.warn("Position size exceeds max allowed", decision);
+      logger.warn("Position size exceeds max allowed", decision as Record<string, unknown>);
       return false;
     }
     return true;
