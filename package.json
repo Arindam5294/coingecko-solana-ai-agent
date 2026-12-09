@@ -1,0 +1,42 @@
+{
+  "name": "coingecko-solana-ai-agent",
+  "version": "1.0.0",
+  "description": "AI Agent for CoinGecko x Solana Hackathon - Autonomous market analysis & onchain execution",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "jest",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "ai-agent",
+    "jupiter",
+    "trading"
+  ],
+  "author": "Swanix",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0",
+    "@jup-ag/api": "^6.0.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0",
+    "openai": "^4.50.0",
+    "bs58": "^6.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.0",
+    "ts-jest": "^29.2.0",
+    "eslint": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
+  }
+}
